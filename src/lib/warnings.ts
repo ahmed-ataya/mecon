@@ -1,5 +1,6 @@
 import { daysUntil, formatDate } from './dates'
 import { getDocumentStatus, type DocumentStatus } from './document-status'
+import { documentName } from './document-name'
 import {
   SITE_LABELS,
   SITE_REQUIRED_APPROVAL,
@@ -33,6 +34,8 @@ export const WARNING_CLASSES: Record<WarningSeverity, string> = {
 
 type DocumentLike = {
   documentType: string
+  /** The name of an Other document — see documentName(). */
+  otherLabel: string | null
   documentNumber: string | null
   isApplicable: boolean
   expiryDate: Date | null
@@ -72,7 +75,7 @@ export function documentWarnings(
       warnings.push({
         code: 'DOCUMENT_EXPIRED',
         severity: 'RED',
-        message: `${subject}: ${document.documentType} expired ${formatDate(
+        message: `${subject}: ${documentName(document)} expired ${formatDate(
           document.expiryDate,
         )}.`,
       })
@@ -83,7 +86,7 @@ export function documentWarnings(
       warnings.push({
         code: 'DOCUMENT_EXPIRING_SOON',
         severity: 'AMBER',
-        message: `${subject}: ${document.documentType} expires in ${days} day${
+        message: `${subject}: ${documentName(document)} expires in ${days} day${
           days === 1 ? '' : 's'
         } (${formatDate(document.expiryDate)}).`,
       })

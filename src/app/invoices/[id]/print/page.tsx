@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { formatDate } from '@/lib/dates'
 import { formatAmountExact } from '@/lib/money'
 import { COMPANY, INVOICE_FOOTER_TERM } from '@/lib/company'
+import { CompanyLogo } from '@/components/invoices/CompanyLogo'
 import { amountInWords } from '@/lib/amount-in-words'
 import { shortDate } from '@/lib/billing'
 import { PrintControls } from '@/components/invoices/PrintControls'
@@ -72,10 +73,7 @@ export default async function InvoicePrintPage({
           </div>
 
           <div className="text-center">
-            {/* Logo drops in here once supplied. */}
-            <div className="text-2xl font-bold tracking-wide">
-              {COMPANY.shortName}
-            </div>
+            <CompanyLogo />
           </div>
 
           <div dir="rtl" className="text-sm font-semibold leading-tight">

@@ -137,6 +137,16 @@ export const EQUIPMENT_DOCUMENT_TYPES = [
   'Other',
 ] as const
 
+/**
+ * Words that mark an equipment Other document as a permit or sticker, by its
+ * name (spec v2 A6): "Ras Laffan Permit Sticker", "Site Permit", "Gate
+ * Pass". Only those are held to the "must not outlive the Registration"
+ * rule — a fire extinguisher certificate under Other is not. Matched as
+ * whole words, case ignored, plural allowed. A list, not a hard-coded check,
+ * so another company's own vocabulary is a one-line change.
+ */
+export const PERMIT_NAME_KEYWORDS = ['permit', 'sticker', 'pass'] as const
+
 export const OPERATOR_DOCUMENT_TYPES = [
   // Legal and identity — compliance-critical, an expiry here can stop
   // someone working. Qatar ID and Visa/Residence Permit escalate harder

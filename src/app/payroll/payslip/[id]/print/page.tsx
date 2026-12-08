@@ -4,6 +4,7 @@ import { formatQar } from '@/lib/money'
 import { computePayslip } from '@/lib/payroll'
 import { loadPayslip } from '@/lib/payroll-queries'
 import { COMPANY } from '@/lib/company'
+import { CompanyLogo } from '@/components/invoices/CompanyLogo'
 import { PrintControls } from '@/components/invoices/PrintControls'
 import { requirePayrollPage } from '@/lib/auth/guard'
 
@@ -32,9 +33,7 @@ export default async function PayslipPrintPage({
             AND CONTRACTING <span className="text-xs">W.L.L.</span>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold tracking-wide">
-              {COMPANY.shortName}
-            </div>
+            <CompanyLogo />
           </div>
           <div dir="rtl" className="text-sm font-semibold leading-tight">
             {COMPANY.nameAr}

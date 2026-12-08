@@ -23,6 +23,7 @@ import {
 
 type DocumentLike = {
   documentType: string
+  otherLabel: string | null
   documentNumber: string | null
   isApplicable: boolean
   expiryDate: Date | null

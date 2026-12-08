@@ -1,4 +1,6 @@
 import { formatDate, toDateInputValue } from './dates'
+import { documentName } from './document-name'
+import { PERMIT_NAME_KEYWORDS } from './enums'
 import type { Warning } from './warnings'
 
 /**
@@ -21,18 +23,35 @@ export function permitExceedsRegistration(
   return otherExpiry > registrationExpiry
 }
 
+const PERMIT_NAME_PATTERN = new RegExp(
+  `\\b(${PERMIT_NAME_KEYWORDS.join('|')})(s|es)?\\b`,
+  'i',
+)
+
+/**
+ * Whether an Other document's name says it is a permit or sticker (spec v2
+ * A6). Until 2026-12 the rule fired on every Other document on a machine;
+ * the spec narrows it to permits and stickers, so a fire extinguisher
+ * certificate that happens to outlive the Registration stays quiet. An Other
+ * document with no name is not checked — it is flagged as unnamed instead
+ * (see isUnnamedOther), and once named, the rule applies if the name fits.
+ */
+export function isPermitName(name: string | null | undefined): boolean {
+  return !!name && PERMIT_NAME_PATTERN.test(name)
+}
+
 type EquipmentDocumentLike = {
   documentType: string
-  documentNumber: string | null
+  otherLabel: string | null
   expiryDate: Date | null
   isApplicable: boolean
 }
 
 /**
- * Every document under Other on this machine whose expiry outruns the
- * Registration (Istimara) expiry. Silent, not a false positive, when there is
- * no applicable Registration on file or it has no expiry recorded — nothing
- * to compare against.
+ * Every permit or sticker recorded under Other on this machine whose expiry
+ * outruns the Registration (Istimara) expiry. Silent, not a false positive,
+ * when there is no applicable Registration on file or it has no expiry
+ * recorded — nothing to compare against.
  */
 export function permitExceedsRegistrationWarnings(
   equipmentName: string,
@@ -50,6 +69,7 @@ export function permitExceedsRegistrationWarnings(
       (doc) =>
         doc.documentType === 'Other' &&
         doc.isApplicable &&
+        isPermitName(doc.otherLabel) &&
         doc.expiryDate &&
         permitExceedsRegistration(
           toDateInputValue(doc.expiryDate),
@@ -60,9 +80,8 @@ export function permitExceedsRegistrationWarnings(
       code: 'PERMIT_EXCEEDS_REGISTRATION',
       severity: 'AMBER',
       message:
-        `${equipmentName}: ${
-          doc.documentNumber ? `document ${doc.documentNumber}` : 'a document under Other'
-        } expires ${formatDate(doc.expiryDate)}, after Registration (Istimara) ` +
+        `${equipmentName}: ${documentName(doc)} expires ` +
+        `${formatDate(doc.expiryDate)}, after Registration (Istimara) ` +
         `expires ${formatDate(registration.expiryDate)}.`,
     }))
 }

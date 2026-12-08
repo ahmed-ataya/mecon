@@ -4,6 +4,7 @@ import { monthLabel } from '@/lib/timesheet'
 import { splitOvertimeHours } from '@/lib/overtime'
 import { loadOperatorTimesheet } from '@/lib/timesheet-queries'
 import { COMPANY } from '@/lib/company'
+import { CompanyLogo } from '@/components/invoices/CompanyLogo'
 import { PrintControls } from '@/components/invoices/PrintControls'
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const
@@ -48,9 +49,7 @@ export default async function OperatorTimesheetPrintPage({
             AND CONTRACTING <span className="text-xs">W.L.L.</span>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold tracking-wide">
-              {COMPANY.shortName}
-            </div>
+            <CompanyLogo />
           </div>
           <div dir="rtl" className="text-sm font-semibold leading-tight">
             {COMPANY.nameAr}

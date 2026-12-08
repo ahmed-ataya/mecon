@@ -15,6 +15,7 @@ import {
   deleteDocument,
   updateDocument,
 } from '@/lib/actions/documents'
+import { documentHeading, documentName, isUnnamedOther } from '@/lib/document-name'
 import { DocumentForm } from './DocumentForm'
 import type { DocumentWithApprovals } from './types'
 
@@ -29,18 +30,6 @@ function fileActionLabel(fileType: string | null) {
     return 'View'
   }
   return 'Download'
-}
-
-/**
- * "Other" alone is what every Other document used to be labelled — this is
- * the whole point of F1: show what it actually is, falling back to the bare
- * type on old-shaped data that predates the field.
- */
-function documentHeading(document: DocumentWithApprovals) {
-  if (document.documentType === 'Other' && document.otherLabel) {
-    return `Other — ${document.otherLabel}`
-  }
-  return document.documentType
 }
 
 /**
@@ -148,6 +137,14 @@ export function DocumentsSection({
                         {documentHeading(document)}
                       </span>
                       <StatusBadge status={document.status} />
+                      {isUnnamedOther(document) && (
+                        <span
+                          className="rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200"
+                          title="Saved before a name was required. Edit it to say what this document is."
+                        >
+                          Name missing
+                        </span>
+                      )}
                       {document.documentNumber && (
                         <span className="text-xs text-slate-500">
                           {document.documentNumber}
@@ -230,7 +227,7 @@ export function DocumentsSection({
                         type="button"
                         disabled={isPending}
                         onClick={() =>
-                          handleDelete(document.id, document.documentType)
+                          handleDelete(document.id, documentName(document))
                         }
                         className="text-red-600 hover:underline disabled:opacity-50"
                       >

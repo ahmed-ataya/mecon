@@ -350,8 +350,8 @@ model Document {
   ///              | Computer Card | Other
   ///   Equipment: Registration (Istimara) | Insurance | Load Test
   ///              | 3rd Party Certificate | Other
-  ///   Operator:  Qatar ID | Driving License | Operator License
-  ///              | Medical Certificate | 3rd Party Certificate | Passport | Other
+  ///   Employee:  see OPERATOR_DOCUMENT_TYPES in src/lib/enums.ts — the
+  ///              list grew in Phases B and E1 and lives there, not here
   documentType String
 
   documentNumber String?

@@ -13,7 +13,7 @@ import {
   THIRD_PARTY_TYPES_BY_OWNER,
   type OwnerType,
 } from '@/lib/enums'
-import { permitExceedsRegistration } from '@/lib/equipment-warnings'
+import { isPermitName, permitExceedsRegistration } from '@/lib/equipment-warnings'
 import { Combobox } from '@/components/ui/Combobox'
 import { Select } from '@/components/ui/Select'
 import {
@@ -139,6 +139,7 @@ export function DocumentForm({
   const [documentType, setDocumentType] = useState(initial.documentType)
   const [isApplicable, setIsApplicable] = useState(initial.isApplicable)
   const [expiryDate, setExpiryDate] = useState(initial.expiryDate)
+  const [otherLabel, setOtherLabel] = useState(initial.otherLabel)
 
   // The file itself never travels through this form's submit — it goes
   // straight to Blob storage on selection (see handleFileChange), and only
@@ -205,9 +206,10 @@ export function DocumentForm({
   const isOther = documentType === 'Other'
   const isOperatorThirdParty = ownerType === 'OPERATOR' && isThirdParty
 
-  // A4: a permit/sticker recorded under Other must not outlive the machine's
-  // own Registration (Istimara) — validated here, as it is entered, not only
-  // after saving. Silent whenever there is nothing to compare against.
+  // A permit/sticker recorded under Other must not outlive the machine's own
+  // Registration (Istimara) — checked here, as it is entered, not only after
+  // saving. Only an Other document whose NAME says permit or sticker (spec v2
+  // A6); silent whenever there is nothing to compare against.
   const registrationDocument = siblingDocuments.find(
     (doc) => doc.documentType === 'Registration (Istimara)' && doc.isApplicable,
   )
@@ -215,6 +217,7 @@ export function DocumentForm({
     ownerType === 'EQUIPMENT' &&
     documentType === 'Other' &&
     isApplicable &&
+    isPermitName(otherLabel) &&
     !!expiryDate &&
     !!registrationDocument?.expiryDate &&
     permitExceedsRegistration(expiryDate, registrationDocument.expiryDate)
@@ -283,6 +286,7 @@ export function DocumentForm({
             id="otherLabel"
             name="otherLabel"
             defaultValue={initial.otherLabel}
+            onChange={(event) => setOtherLabel(event.target.value)}
             className={inputClass}
           />
           {errors.otherLabel && (

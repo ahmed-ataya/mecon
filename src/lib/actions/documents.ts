@@ -7,6 +7,7 @@ import { documentSchema, fieldErrors } from '../validation'
 import { THIRD_PARTY_CERTIFICATE, type OwnerType } from '../enums'
 import { requireDelete, requireWrite } from '../auth/guard'
 import { createdField, deletedField, diffField, fmt, logAudit } from '../audit'
+import { documentHeading } from '../document-name'
 
 /**
  * `values` echoes the submitted form back on failure. React resets a form once
@@ -117,16 +118,18 @@ export async function createDocument(
     action: 'CREATE',
     entityType: 'Document',
     entityId: document.id,
-    entityLabel: fields.documentType,
+    entityLabel: documentHeading(document),
     // File NAMES only, never the fileUrl (a live Blob pointer, not data —
     // but still not something the log needs to remember; see AuditLog's
     // model comment on storage discipline).
     changedFields: [
       createdField('Document type', document.documentType),
+      createdField('Document name', document.otherLabel),
       createdField('Document number', document.documentNumber),
       createdField('Expiry date', document.expiryDate, fmt.date),
       createdField('Applicable', document.isApplicable, fmt.bool),
       createdField('File', document.fileName),
+      createdField('Notes', document.notes),
     ],
   })
 
@@ -161,9 +164,11 @@ export async function updateDocument(
       fileUrl: true,
       fileName: true,
       documentType: true,
+      otherLabel: true,
       documentNumber: true,
       expiryDate: true,
       isApplicable: true,
+      notes: true,
     },
   })
 
@@ -195,13 +200,15 @@ export async function updateDocument(
     action: 'UPDATE',
     entityType: 'Document',
     entityId: id,
-    entityLabel: fields.documentType,
+    entityLabel: documentHeading(fields),
     changedFields: [
       diffField('Document type', existing?.documentType, fields.documentType),
+      diffField('Document name', existing?.otherLabel, fields.otherLabel),
       diffField('Document number', existing?.documentNumber, fields.documentNumber),
       diffField('Expiry date', existing?.expiryDate, fields.expiryDate, fmt.date),
       diffField('Applicable', existing?.isApplicable, fields.isApplicable, fmt.bool),
       diffField('File', existing?.fileName, fields.fileName),
+      diffField('Notes', existing?.notes, fields.notes),
     ].filter((c) => c !== null),
   })
 
@@ -224,9 +231,10 @@ export async function deleteDocument(id: string) {
     action: 'DELETE',
     entityType: 'Document',
     entityId: document.id,
-    entityLabel: document.documentType,
+    entityLabel: documentHeading(document),
     changedFields: [
       deletedField('Document type', document.documentType),
+      deletedField('Document name', document.otherLabel),
       deletedField('Document number', document.documentNumber),
       deletedField('Expiry date', document.expiryDate, fmt.date),
       deletedField('File', document.fileName),

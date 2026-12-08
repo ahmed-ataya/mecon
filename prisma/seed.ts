@@ -74,7 +74,7 @@ async function main() {
           },
           {
             ownerType: 'CUSTOMER',
-            documentType: 'Commercial Registration',
+            documentType: 'CR (Commercial Registration)',
             documentNumber: 'CR-104882',
             issueDate: d('2026-02-01'),
             expiryDate: d('2027-01-31'),
@@ -82,6 +82,7 @@ async function main() {
           {
             ownerType: 'CUSTOMER',
             documentType: 'Other',
+            otherLabel: 'VAT Certificate',
             documentNumber: 'VAT-99120',
             issueDate: d('2026-01-15'),
             expiryDate: null, // no expiry on this one
@@ -110,6 +111,7 @@ async function main() {
           {
             ownerType: 'CUSTOMER',
             documentType: 'Other',
+            otherLabel: 'Insurance Certificate',
             documentNumber: 'INS-77410',
             issueDate: d('2025-09-01'),
             // expiring soon — inside the 30-day amber window
@@ -173,7 +175,10 @@ async function main() {
           },
           {
             ownerType: 'EQUIPMENT',
+            // A permit sticker dated past this machine's Registration —
+            // trips the spec v2 A6 warning on purpose.
             documentType: 'Other',
+            otherLabel: 'Ras Laffan Permit Sticker',
             documentNumber: 'GP-RL-40881',
             issueDate: d('2026-02-22'),
             expiryDate: d('2027-02-22'),

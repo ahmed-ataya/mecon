@@ -25,6 +25,15 @@ export const COMPANY = {
    * hold up payment on the others.
    */
   objectionDays: 15,
+
+  /**
+   * The logo printed in the centre of the letterhead — invoice, timesheets,
+   * payslip (spec v2 A7). Not supplied yet, so this is null and the
+   * letterhead prints the short name as text in its place. To add it: put
+   * the file in /public (e.g. public/logo.png) and fill in its path and
+   * size here. Height is what it prints at; width keeps the proportions.
+   */
+  logo: null as { src: string; width: number; height: number } | null,
 } as const
 
 export const INVOICE_FOOTER_TERM = `The above invoice is considered correct if no objection is received within ${COMPANY.objectionDays} days from date of invoice`
