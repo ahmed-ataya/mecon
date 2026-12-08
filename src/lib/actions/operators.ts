@@ -1,5 +1,6 @@
 'use server'
 
+import { del } from '@vercel/blob'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { db } from '../db'
@@ -251,6 +252,7 @@ export async function deleteOperator(id: string) {
   }
 
   const operator = await db.employee.delete({ where: { id } })
+  await deletePhotoBlob(operator.photoUrl)
 
   await logAudit({
     user,
@@ -271,4 +273,77 @@ export async function deleteOperator(id: string) {
 
   revalidatePath('/operators')
   redirect('/operators')
+}
+
+// --- Photo (spec v2 Phase C) ----------------------------------------------
+
+async function deletePhotoBlob(url: string | null | undefined) {
+  if (!url) return
+  try {
+    await del(url)
+  } catch {
+    // Already gone, or Blob unreachable — never blocks the save itself.
+  }
+}
+
+/**
+ * Only accept a URL that is this employee's own upload in our Blob store —
+ * the browser hands this in after uploading, so it is checked, not trusted.
+ */
+function isOwnPhotoUrl(url: string, employeeId: string): boolean {
+  try {
+    const parsed = new URL(url)
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname.endsWith('.blob.vercel-storage.com') &&
+      parsed.pathname.startsWith(`/employee-photos/${employeeId}/`)
+    )
+  } catch {
+    return false
+  }
+}
+
+export type SetPhotoResult = { ok: true } | { error: string }
+
+/**
+ * Save (or, with null, remove) an employee's photo. The file itself was
+ * already uploaded straight from the browser to Blob storage; this records
+ * it, removes the previous file so replacing never leaves one behind, and
+ * logs the change.
+ */
+export async function setEmployeePhoto(
+  id: string,
+  photoUrl: string | null,
+): Promise<SetPhotoResult> {
+  const user = await requireWrite()
+
+  if (photoUrl !== null && !isOwnPhotoUrl(photoUrl, id)) {
+    return { error: 'That upload could not be verified — try again.' }
+  }
+
+  const existing = await db.employee.findUnique({
+    where: { id },
+    select: { name: true, photoUrl: true },
+  })
+  if (!existing) return { error: 'Employee not found.' }
+
+  await db.employee.update({ where: { id }, data: { photoUrl } })
+
+  if (existing.photoUrl && existing.photoUrl !== photoUrl) {
+    await deletePhotoBlob(existing.photoUrl)
+  }
+
+  const was = existing.photoUrl ? 'On file' : null
+  const now = photoUrl ? (existing.photoUrl ? 'Replaced' : 'On file') : null
+  await logAudit({
+    user,
+    action: 'UPDATE',
+    entityType: 'Employee',
+    entityId: id,
+    entityLabel: existing.name,
+    changedFields: [diffField('Photo', was, now)].filter((c) => c !== null),
+  })
+
+  revalidatePath(`/operators/${id}`)
+  return { ok: true }
 }

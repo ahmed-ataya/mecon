@@ -209,6 +209,12 @@ model Employee {
   phone       String?
   nationality String?
 
+  /// Spec v2 Phase C (2026-12-09). Private Vercel Blob URL, same storage
+  /// rules as Document.fileUrl: the browser never sees it, reads go through
+  /// /api/employees/[id]/photo. Shown on the employee page, and by the
+  /// fleet map's sidebar (Phase G).
+  photoUrl String?
+
   /// Phase B4/F3, surfaced in the UI Phase E1+ (2026-08-18) once the real
   /// staff list existed to put in it. The BUSINESS's own employee number,
   /// distinct from `id` (an internal system key nobody in the office would

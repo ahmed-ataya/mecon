@@ -24,6 +24,10 @@ they are not the same as ROADMAP.md's F and G:
 
 ---
 
+## Build order (owner's decision, 9 Dec 2026)
+
+Phase A, then the employee photo (C), then the fleet map (G), then the remaining phases. **Roles and access control (F) moves to the end:** set them up once everything the system holds is known, rather than first.
+
 ## Before starting
 
 - [x] Git branch `feat/spec-v2` created (8 Dec 2026)
@@ -80,7 +84,12 @@ round checked each item against spec v2 and closed the gaps.
 ## Phase C — File upload
 
 - [x] PDF and image upload on every document, stored in Vercel Blob (private), view and download, replace without losing the record (ROADMAP C)
-- [ ] **Employee photo field.** Outstanding: no photo on the employee record. Needed by the Phase G sidebar.
+- [x] **Employee photo** (9 Dec 2026).
+  - `Employee.photoUrl` added (migration `20261208234254_employee_photo`).
+  - Photos are stored privately in Vercel Blob and shown through `/api/employees/[id]/photo`.
+  - The employee page has Upload / Replace / Remove, and initials when there is no photo. JPG, PNG or WebP, up to 10 MB.
+  - Replacing or removing deletes the old file. Each change is recorded in the history log.
+  - Verified on dev: upload, replace, remove. Storage was left empty afterwards.
 - [ ] Upload permission. **Partial:** the upload route accepts any signed-in user, Viewer included. Saving the document is still blocked for Viewers, but the file reaches storage first.
 
 ## Phase D — Timesheets

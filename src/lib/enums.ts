@@ -281,6 +281,11 @@ export const DOCUMENT_FILE_ACCEPT = DOCUMENT_FILE_ALLOWED_TYPES.join(',')
 
 export const DOCUMENT_FILE_MAX_BYTES = 20 * 1024 * 1024
 
+/** Employee photo (spec v2 Phase C) — images only, smaller cap than documents. */
+export const EMPLOYEE_PHOTO_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
+export const EMPLOYEE_PHOTO_ACCEPT = EMPLOYEE_PHOTO_ALLOWED_TYPES.join(',')
+export const EMPLOYEE_PHOTO_MAX_BYTES = 10 * 1024 * 1024
+
 // --- WPS / banks --------------------------------------------------------
 
 /**

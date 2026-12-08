@@ -18,6 +18,7 @@ import {
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { CompletenessCard } from '@/components/documents/CompletenessBar'
 import { DocumentsSection } from '@/components/documents/DocumentsSection'
+import { EmployeePhoto } from '@/components/operators/EmployeePhoto'
 import { buttonPrimaryClass, buttonSecondaryClass } from '@/components/ui/form'
 import { loadEmployeeLeaveSummary } from '@/lib/leave-queries'
 import { deriveEmployeeStatus, EMPLOYEE_STATUS_LABELS } from '@/lib/employee-status'
@@ -128,6 +129,13 @@ export default async function OperatorDetailPage({
 
       <section className="rounded-lg border border-slate-200 bg-white p-6">
         <h2 className="mb-4 font-semibold">Details</h2>
+        <div className="mb-5">
+          <EmployeePhoto
+            employeeId={operator.id}
+            name={operator.name}
+            hasPhoto={!!operator.photoUrl}
+          />
+        </div>
         <dl className="grid gap-4 text-sm sm:grid-cols-2">
           <Detail
             label="Employee number"

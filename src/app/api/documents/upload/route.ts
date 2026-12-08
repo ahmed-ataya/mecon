@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server'
 import {
   DOCUMENT_FILE_ALLOWED_TYPES,
   DOCUMENT_FILE_MAX_BYTES,
+  EMPLOYEE_PHOTO_ALLOWED_TYPES,
+  EMPLOYEE_PHOTO_MAX_BYTES,
   OWNER_TYPES,
 } from '@/lib/enums'
 
@@ -30,6 +32,18 @@ export async function POST(request: Request): Promise<NextResponse> {
         // other route in the app. This just rejects a malformed path before
         // a token is issued for it: documents/<OWNER_TYPE>/<ownerId>/<name>.
         const [root, ownerType, ownerId] = pathname.split('/')
+
+        // Employee photos (spec v2 Phase C) share this token route:
+        // employee-photos/<employeeId>/<name>, images only.
+        if (root === 'employee-photos') {
+          if (!ownerType) throw new Error('Invalid upload path')
+          return {
+            allowedContentTypes: [...EMPLOYEE_PHOTO_ALLOWED_TYPES],
+            maximumSizeInBytes: EMPLOYEE_PHOTO_MAX_BYTES,
+            addRandomSuffix: true,
+          }
+        }
+
         const validOwnerType = OWNER_TYPES.includes(
           ownerType as (typeof OWNER_TYPES)[number],
         )
