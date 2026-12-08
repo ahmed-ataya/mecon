@@ -57,7 +57,10 @@ round checked each item against spec v2 and closed the gaps.
   - 12 live documents have no name: 1 equipment (on the record named "MECON") and 11 employee documents across 7 employees (Ajay Shrestha, Basanta Adhikari ×2, Latif Gul ×2, Laxmi Prasad, Raj Kumar Nembang, Ramesh Kandel ×2, Vim Bahadur Bharati ×2). Nothing on file says what they are, so they cannot be named automatically. The business needs to open each one and fill in the name.
   - The three sample-data Other documents were given names.
 - [x] **A4. Notes on every document**, all owner types. Built 17 Aug 2026 (`Document.notes`), shown in the document list. Added 8 Dec 2026: changes to notes and to the Other name are now recorded in the audit log.
-- [ ] **A5. Document number labels.** Investigation done and reported 8 Dec 2026. **Waiting for confirmation before any change**, as the spec requires. The labels the spec intends (Policy / Certificate / Registration Number, otherwise generic) have been on the document form since 15 Aug 2026.
+- [x] **A5. Document number labels.** Investigated and reported 8 Dec 2026; decided by the owner 9 Dec 2026:
+  - One stored number field, no change. The type-based labels (Policy / Certificate / Registration Number, otherwise generic) stay on the form, where they have been since 15 Aug 2026.
+  - **Skipped:** labels in the document list. The document type next to the number already says what it is.
+  - **Built:** the bank file (WPS) is blocked when an employee's Qatar ID / Visa is valid but its number is blank (`validateEmployeesForWps`, `src/lib/wps.ts`). The number is what the bank file carries. All 28 live Qatar IDs have an 11-digit number today.
 - [x] **A6. Permit validity rule.**
   - First built in August, but it fired on *every* Other document on a machine. Narrowed 8 Dec 2026 to Other documents whose name says permit, sticker or pass. The word list is in `PERMIT_NAME_KEYWORDS` (`src/lib/enums.ts`).
   - Warning only, both live while typing and on the equipment page. It now names the document instead of quoting its number.
@@ -130,7 +133,7 @@ round checked each item against spec v2 and closed the gaps.
 - [ ] Rest-day / public-holiday work at 150% plus a compensatory day off. **Outstanding.**
 - [x] Payroll register export (CSV)
 - [x] WPS: bank held on the employee; one SIF file per bank; layouts kept as configuration; export blocked with a list of what's missing (ROADMAP F, F2)
-- [ ] **Partial:** WPS validation. It checks that a Qatar ID or Visa is on file and in date, but **not that its number is filled in**. A dated QID with a blank number would reach the bank file empty (see the A5 report).
+- [x] WPS validation: Qatar ID or Visa on file, in date, and with its number filled in (number check added 9 Dec 2026, A5)
 - [ ] QNB file. **Waiting on** the company's QNB account IBAN and confirmation of its establishment number.
 - [ ] Ramadan hours. **Deferred** in spec v2, but already built (ROADMAP: `RamadanPeriod`, 6 h/day). Left in place; see the chat note.
 

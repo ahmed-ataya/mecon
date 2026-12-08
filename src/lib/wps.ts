@@ -178,7 +178,12 @@ type EmployeeForWpsCheck = {
   name: string
   bankName: string | null
   bankAccountNumber: string | null
-  documents: { documentType: string; isApplicable: boolean; expiryDate: Date | null }[]
+  documents: {
+    documentType: string
+    documentNumber: string | null
+    isApplicable: boolean
+    expiryDate: Date | null
+  }[]
 }
 
 /** A QID or Visa/Residence Permit that's on file, applicable, and not
@@ -226,6 +231,15 @@ export function validateEmployeesForWps(
     }
     if (!hasValidIdentityDocument(employee)) {
       issues.push('No valid Qatar ID or Visa/Residence Permit on file')
+    } else {
+      // The bank file carries the ID NUMBER, not the document — a dated,
+      // valid Qatar ID saved with its number left blank would otherwise
+      // reach the bank as an empty field and be rejected (spec v2 A5,
+      // confirmed by the owner 2026-12-09).
+      const { qid, visaId } = identityDocumentNumber(employee.documents)
+      if (!qid?.trim() && !visaId?.trim()) {
+        issues.push('Qatar ID / Visa number is blank on the document')
+      }
     }
 
     if (issues.length > 0) {
