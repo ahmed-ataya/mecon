@@ -130,3 +130,11 @@ export function IconMap({ className = base }: IconProps) {
     </svg>
   )
 }
+
+export function IconInbox({ className = base }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 16 16">
+      <path d="M2 9.5V12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.5M2 9.5 3.6 3.7a1 1 0 0 1 1-.7h6.8a1 1 0 0 1 1 .7L14 9.5M2 9.5h3.5l1 1.5h3l1-1.5H14" />
+    </svg>
+  )
+}

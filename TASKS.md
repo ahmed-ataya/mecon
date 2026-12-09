@@ -175,7 +175,7 @@ Built 9 Dec 2026, verified on the test database. Migration `fleet_map_location_s
   - paste a Google Maps link or coordinates;
   - click or drag the pin.
   Short `maps.app.goo.gl` links can't be read; the form explains how to copy the coordinates instead. Pin changes are in the history log.
-- [x] **Yard and workshop** are configurable in `src/lib/fleet-config.ts`. **Temporary location:** near Mekaines, off Salwa Road past Aqua Park, per the owner, until the real coordinates are given. Yard and workshop share that spot for now.
+- [x] **Yard and workshop** are configurable in `src/lib/fleet-config.ts`. Confirmed by the owner (10 Dec 2026): yard and workshop are the same place, in Mekaines past Aqua Park.
 - [x] **Single location source** (`fleetLocation` in `src/lib/fleet.ts`), so GPS / telematics can replace it later.
 - [x] **Leaflet with OpenStreetMap tiles.** No API key, no cost.
 - [x] **Pins.**
@@ -209,6 +209,13 @@ Built 9 Dec 2026, verified on the test database. Migration `fleet_map_location_s
 - Live GPS / telematics
 - Insight, site capture and customer-facing phases
 - Multi-company setup for resale
+
+## Added outside the spec (owner's requests, 10 Dec 2026)
+
+- [x] **New visual style** across the app: raised cards, rounded corners, row-card tables, icon number tiles, indigo accent. Contracts list is a compact table.
+- [x] **Action required** home page (`src/lib/action-items.ts`). A live daily to-do: expired / expiring documents, overdue and draft invoices, pending leave, unsigned timesheets, machines down, contract problems, contracts starting / ending this week, unnamed Other documents, active sites with no map pin. Items clear when the record is fixed.
+- [ ] **Company details page.** IBAN, establishment number and similar, entered by the business before a bank file is generated.
+- [ ] **User guide** as a video plus a highlighted step-by-step HTML guide, not a document.
 
 ## Information still needed from the business
 

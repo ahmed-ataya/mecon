@@ -12,6 +12,7 @@ import {
   IconEmployee,
   IconEquipment,
   IconMap,
+  IconInbox,
   IconInvoice,
   IconLeave,
   IconLpo,
@@ -40,6 +41,7 @@ export type SidebarCounts = {
 }
 
 const OPERATIONS: NavItem[] = [
+  { href: '/', label: 'Action required', icon: IconInbox },
   { href: '/fleet', label: 'Fleet map', icon: IconMap },
   { href: '/contracts', label: 'Contracts', icon: IconContract, countKey: 'activeContracts' },
   { href: '/lpos', label: 'LPOs', icon: IconLpo },
@@ -70,6 +72,7 @@ const ADMIN: NavItem[] = [
  * page lives under /operators, which must not also light up on
  * unrelated paths sharing that prefix by accident). */
 function isActive(pathname: string, href: string): boolean {
+  if (href === '/') return pathname === '/'
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
