@@ -217,104 +217,183 @@ export function FleetMap({
     }
   }
 
+  const [fullscreen, setFullscreen] = useState(false)
+
+  // Leaflet measures its box once; tell it when the box changes size.
+  useEffect(() => {
+    const timer = setTimeout(() => mapRef.current?.invalidateSize(), 60)
+    if (!fullscreen) return () => clearTimeout(timer)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFullscreen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [fullscreen])
+
   const selectClass =
     'rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-700 shadow-xs outline-none focus:border-slate-900'
 
-  return (
-    <div className="space-y-3">
-      {/* Summary strip */}
-      <div className="flex flex-wrap gap-2">
-        {FLEET_STATUS_ORDER.filter((s) => counts.has(s)).map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setStatusFilter(statusFilter === s ? '' : s)}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${
-              statusFilter === s ? 'bg-slate-900 text-white ring-slate-900' : 'bg-white text-slate-700 ring-slate-200 hover:bg-slate-50'
-            }`}
-          >
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ background: FLEET_STATUS_COLORS[s].fill, boxShadow: `inset 0 0 0 1px ${FLEET_STATUS_COLORS[s].ring}` }}
-            />
-            {FLEET_STATUS_LABELS[s]} · {counts.get(s)}
-          </button>
-        ))}
-        {unpinned.length > 0 && (
-          <button
-            type="button"
-            onClick={() => {
-              setShowUnpinned(true)
-              setSelectedGroupKey(null)
-              setSelectedMachineId(null)
-            }}
-            className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200 hover:bg-amber-100"
-          >
-            {unpinned.length} on sites with no map pin
-          </button>
-        )}
-      </div>
+  const panelOpen = !!selectedMachine || !!selectedGroup || showUnpinned
+  function closePanel() {
+    setSelectedMachineId(null)
+    setSelectedGroupKey(null)
+    setShowUnpinned(false)
+  }
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2">
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search machine name or plate…"
-          className={`${selectClass} w-60`}
-        />
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectClass} aria-label="Equipment type">
-          <option value="">All types</option>
-          {types.map((t) => (
-            <option key={t} value={t}>{t}</option>
-          ))}
-        </select>
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as FleetStatus | '')}
-          className={selectClass}
-          aria-label="Status"
+  const summary = (
+    <div className="flex flex-wrap gap-2">
+      {FLEET_STATUS_ORDER.filter((s) => counts.has(s)).map((s) => (
+        <button
+          key={s}
+          type="button"
+          onClick={() => setStatusFilter(statusFilter === s ? '' : s)}
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${
+            statusFilter === s ? 'bg-slate-900 text-white ring-slate-900' : 'bg-white text-slate-700 ring-slate-200 hover:bg-slate-50'
+          }`}
         >
-          <option value="">All statuses</option>
-          {FLEET_STATUS_ORDER.map((s) => (
-            <option key={s} value={s}>{FLEET_STATUS_LABELS[s]}</option>
-          ))}
-        </select>
-        <select value={customerFilter} onChange={(e) => setCustomerFilter(e.target.value)} className={selectClass} aria-label="Customer">
-          <option value="">All customers</option>
-          {customers.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
-        <span className="self-center text-xs text-slate-500">
-          {filtered.length} of {machines.length} machines
-        </span>
-      </div>
+          <span
+            className="h-2.5 w-2.5 rounded-full"
+            style={{ background: FLEET_STATUS_COLORS[s].fill, boxShadow: `inset 0 0 0 1px ${FLEET_STATUS_COLORS[s].ring}` }}
+          />
+          {FLEET_STATUS_LABELS[s]} · {counts.get(s)}
+        </button>
+      ))}
+      {unpinned.length > 0 && (
+        <button
+          type="button"
+          onClick={() => {
+            setShowUnpinned(true)
+            setSelectedGroupKey(null)
+            setSelectedMachineId(null)
+          }}
+          className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200 hover:bg-amber-100"
+        >
+          {unpinned.length} on sites with no map pin
+        </button>
+      )}
+    </div>
+  )
 
-      <div className="flex flex-col gap-3 lg:flex-row">
-        <div ref={containerRef} className="h-[65vh] min-h-[420px] flex-1 overflow-hidden rounded-lg border border-slate-200" />
+  const filters = (
+    <div className="flex flex-wrap items-center gap-2">
+      <input
+        type="search"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search machine name or plate…"
+        className={`${selectClass} w-56`}
+      />
+      <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectClass} aria-label="Equipment type">
+        <option value="">All types</option>
+        {types.map((t) => (
+          <option key={t} value={t}>{t}</option>
+        ))}
+      </select>
+      <select
+        value={statusFilter}
+        onChange={(e) => setStatusFilter(e.target.value as FleetStatus | '')}
+        className={selectClass}
+        aria-label="Status"
+      >
+        <option value="">All statuses</option>
+        {FLEET_STATUS_ORDER.map((s) => (
+          <option key={s} value={s}>{FLEET_STATUS_LABELS[s]}</option>
+        ))}
+      </select>
+      <select value={customerFilter} onChange={(e) => setCustomerFilter(e.target.value)} className={selectClass} aria-label="Customer">
+        <option value="">All customers</option>
+        {customers.map((c) => (
+          <option key={c} value={c}>{c}</option>
+        ))}
+      </select>
+      <span className="text-xs text-slate-500">
+        {filtered.length} of {machines.length} machines
+      </span>
+    </div>
+  )
 
-        <aside className="w-full shrink-0 overflow-y-auto rounded-lg border border-slate-200 bg-white p-4 lg:h-[65vh] lg:w-80">
-          {selectedMachine ? (
-            <MachinePanel
-              machine={selectedMachine}
-              canWrite={canWrite}
-              onBack={selectedGroup ? () => setSelectedMachineId(null) : undefined}
-            />
-          ) : selectedGroup ? (
-            <MachineList title={selectedGroup.label} machines={selectedGroup.machines} onPick={focusMachine} />
-          ) : showUnpinned ? (
-            <MachineList
-              title="On sites with no map pin"
-              note="Open the contract and drop a pin on its site so these show on the map."
-              machines={unpinned}
-              onPick={(m) => setSelectedMachineId(m.id)}
-            />
-          ) : (
-            <p className="text-sm text-slate-500">Click a pin to see the machine, or a group to see what is there.</p>
+  const panel = selectedMachine ? (
+    <MachinePanel
+      machine={selectedMachine}
+      canWrite={canWrite}
+      onBack={selectedGroup ? () => setSelectedMachineId(null) : undefined}
+    />
+  ) : selectedGroup ? (
+    <MachineList title={selectedGroup.label} machines={selectedGroup.machines} onPick={focusMachine} />
+  ) : showUnpinned ? (
+    <MachineList
+      title="On sites with no map pin"
+      note="Open the contract and drop a pin on its site so these show on the map."
+      machines={unpinned}
+      onPick={(m) => setSelectedMachineId(m.id)}
+    />
+  ) : (
+    <p className="text-sm text-slate-500">Click a pin to see the machine, or a group to see what is there.</p>
+  )
+
+  // One DOM tree for both modes, so the Leaflet map is never torn down —
+  // only the classes change, and the controls move onto the map.
+  return (
+    <div className={fullscreen ? 'fixed inset-0 z-[1000] bg-slate-100' : 'space-y-3'}>
+      {!fullscreen && (
+        <>
+          {summary}
+          {filters}
+        </>
+      )}
+
+      <div className={fullscreen ? 'absolute inset-0' : 'flex flex-col gap-3 lg:flex-row'}>
+        <div className={fullscreen ? 'relative h-full w-full' : 'relative flex-1'}>
+          {/* Leaflet adds its own classes to the inner box, so only the
+              wrapper's classes ever change between modes. */}
+          <div
+            className={
+              fullscreen
+                ? 'h-full w-full'
+                : 'h-[65vh] min-h-[420px] w-full overflow-hidden rounded-lg border border-slate-200'
+            }
+          >
+            <div ref={containerRef} className="h-full w-full" />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setFullscreen(!fullscreen)}
+            className="absolute right-3 top-3 z-[1100] rounded-md bg-white px-3 py-1.5 text-xs font-medium text-slate-800 shadow ring-1 ring-slate-300 hover:bg-slate-50"
+          >
+            {fullscreen ? 'Exit full screen (Esc)' : 'Full screen'}
+          </button>
+
+          {fullscreen && (
+            <div className="absolute bottom-4 left-4 z-[1100] max-w-[calc(100%-2rem)] space-y-2.5 rounded-lg bg-white/95 p-3 shadow-lg ring-1 ring-slate-200 backdrop-blur md:max-w-[calc(100%-23rem)]">
+              {summary}
+              {filters}
+            </div>
           )}
-        </aside>
+
+          {fullscreen && panelOpen && (
+            <aside className="absolute bottom-4 right-3 top-14 z-[1100] w-80 overflow-y-auto rounded-lg bg-white p-4 shadow-lg ring-1 ring-slate-200">
+              <button
+                type="button"
+                onClick={closePanel}
+                aria-label="Close"
+                className="float-right -mt-1 text-lg leading-none text-slate-400 hover:text-slate-700"
+              >
+                ×
+              </button>
+              {panel}
+            </aside>
+          )}
+        </div>
+
+        {!fullscreen && (
+          <aside className="w-full shrink-0 overflow-y-auto rounded-lg border border-slate-200 bg-white p-4 lg:h-[65vh] lg:w-80">
+            {panel}
+          </aside>
+        )}
       </div>
     </div>
   )
