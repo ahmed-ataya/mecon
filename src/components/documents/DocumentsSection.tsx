@@ -78,7 +78,7 @@ export function DocumentsSection({
   }
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white">
+    <section className="card">
       {dialog}
       <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
         <div>

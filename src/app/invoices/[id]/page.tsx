@@ -143,7 +143,7 @@ export default async function InvoiceDetailPage({
         dueDate={invoice.dueDate}
       />
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <h2 className="mb-4 font-semibold">Lines</h2>
 
         <div className="overflow-x-auto">
@@ -157,7 +157,7 @@ export default async function InvoiceDetailPage({
                 <th className="py-2 text-right font-medium">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {invoice.lineItems.map((line) => (
                 <tr key={line.id}>
                   <td className="py-2 pr-3 text-slate-900">
@@ -200,7 +200,7 @@ export default async function InvoiceDetailPage({
         </div>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <h2 className="mb-4 font-semibold">References</h2>
         <dl className="grid gap-4 text-sm sm:grid-cols-3">
           <Detail
@@ -240,7 +240,7 @@ export default async function InvoiceDetailPage({
       </section>
 
       {invoice.lpo && consumption && (
-        <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <section className="card p-6">
           <h2 className="mb-2 font-semibold">
             LPO {invoice.lpo.number}
           </h2>

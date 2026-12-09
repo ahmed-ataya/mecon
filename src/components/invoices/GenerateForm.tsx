@@ -327,7 +327,7 @@ export function GenerateForm({
     <form action={formAction} className="space-y-6">
       <FormError message={errors.form} />
 
-      <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-5 card p-6">
         <h2 className="font-semibold">Customer</h2>
 
         <Field label="Customer" htmlFor="customerId">
@@ -371,7 +371,7 @@ earlier days are already invoiced or before the machine arrived,
         </p>
       </section>
 
-      <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-4 card p-6">
         <div>
           <h2 className="font-semibold">Contracts to bill</h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -531,7 +531,7 @@ earlier days are already invoiced or before the machine arrived,
         )}
       </section>
 
-      <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-5 card p-6">
         <div>
           <h2 className="font-semibold">Period to invoice</h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -628,7 +628,7 @@ earlier days are already invoiced or before the machine arrived,
       </section>
 
 
-      <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-4 card p-6">
         <div>
           <h2 className="font-semibold">Mobilization</h2>
           <p className="mt-1 text-sm text-slate-500">

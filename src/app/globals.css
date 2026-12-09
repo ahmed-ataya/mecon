@@ -12,7 +12,76 @@
 }
 
 body {
-  background: #f8fafc;
+  background: #f1f3f7;
   color: #0f172a;
   font-family: var(--font-sans);
+}
+
+/*
+ * Visual style (Dec 2026, owner's pick): B's layout, A's light colours with an
+ * indigo accent, C's rounded tiles with icon chips. Shared pieces live here so
+ * every page gets them from one place.
+ */
+@theme {
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.07), 0 6px 16px rgb(15 23 42 / 0.05);
+  --shadow-row: 0 1px 2px rgb(15 23 42 / 0.06), 0 2px 6px rgb(15 23 42 / 0.04);
+}
+
+/* A raised white panel. */
+@utility card {
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+/*
+ * List tables: an indigo header band, then every row as its own floating card
+ * with a gap between rows. Put `table-wrap` on the wrapper and the table gets
+ * the look; cell padding and colours stay as each page sets them.
+ */
+@utility table-wrap {
+  overflow-x: auto;
+  padding: 0 2px 4px;
+  & > table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: -8px;
+  }
+  & > table > thead {
+    background: transparent;
+    border: 0;
+  }
+  & > table > thead th {
+    background: var(--color-brand-50);
+    color: var(--color-brand-800);
+  }
+  & > table > thead th:first-child { border-radius: 0.75rem 0 0 0.75rem; }
+  & > table > thead th:last-child { border-radius: 0 0.75rem 0.75rem 0; }
+  & > table > tbody > tr > td,
+  & > table > tfoot > tr > td,
+  & > table > tbody > tr > th {
+    background: #fff;
+    border-top: 0;
+    border-bottom: 0;
+  }
+  & > table > tbody > tr,
+  & > table > tfoot > tr {
+    box-shadow: var(--shadow-row);
+    border-radius: 0.75rem;
+    transition: box-shadow 120ms ease, transform 120ms ease;
+  }
+  & > table > tbody > tr:hover {
+    box-shadow: 0 2px 4px rgb(15 23 42 / 0.08), 0 8px 18px rgb(15 23 42 / 0.07);
+  }
+  & > table > tbody > tr:hover > td { background: #fff; }
+  & > table > tbody > tr > *:first-child,
+  & > table > tfoot > tr > *:first-child { border-radius: 0.75rem 0 0 0.75rem; }
+  & > table > tbody > tr > *:last-child,
+  & > table > tfoot > tr > *:last-child { border-radius: 0 0.75rem 0.75rem 0; }
+  & > table > tbody > tr > *:only-child { border-radius: 0.75rem; }
 }

@@ -45,7 +45,7 @@ export function DiffTable({
   const valueHeader = action === 'DELETE' ? 'Value at deletion' : 'Value'
 
   return (
-    <div className="max-w-[720px] overflow-hidden rounded-lg border border-slate-200">
+    <div className="max-w-[720px] overflow-hidden card">
       <div
         className={`grid gap-3.5 border-b border-slate-200 bg-[#f6f6f4] px-3 py-1.5 font-mono text-[9.5px] tracking-[0.09em] text-slate-400 uppercase ${
           isUpdate ? 'grid-cols-[150px_1fr_1fr]' : 'grid-cols-[150px_1fr]'

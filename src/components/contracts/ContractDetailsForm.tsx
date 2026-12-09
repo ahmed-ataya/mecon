@@ -80,7 +80,7 @@ export function ContractDetailsForm({
     <form action={formAction} className="space-y-6">
       <FormError message={errors.form} />
 
-      <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-5 card p-6">
         <Field label="Customer" htmlFor="customerId">
           <Combobox
             name="customerId"
@@ -212,7 +212,7 @@ export function ContractDetailsForm({
         errors={errors}
       />
 
-      <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-5 card p-6">
         <div>
           <h2 className="font-semibold">LPO</h2>
           <p className="mt-1 text-sm text-slate-500">

@@ -25,7 +25,7 @@ function HistoryCard({ entry }: { entry: RecordHistoryEntry }) {
   const { relative, exact } = formatRelativeDateTime(new Date(entry.createdAt))
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div className="card p-4">
       <div className="mb-2.5 flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
         <span className="font-mono">
           {relative} <span className="text-slate-400">· {exact}</span>

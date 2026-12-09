@@ -60,7 +60,7 @@ export function OperatorTimeline({
   const [replacing, setReplacing] = useState<string | null>(null)
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-6">
+    <section className="card p-6">
       <div className="mb-4">
         <h2 className="font-semibold">Operator</h2>
         <p className="mt-0.5 text-sm text-slate-500">

@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { loadContracts } from '@/lib/contract-queries'
 import { SITE_LABELS, type Site } from '@/lib/enums'
-import { ContractCard } from '@/components/contracts/ContractCard'
+import { ContractsTable } from '@/components/contracts/ContractsTable'
+import { hasAssignmentEnded } from '@/lib/contract-status'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { buttonPrimaryClass } from '@/components/ui/form'
 import { PageHeader } from '@/components/shell/PageHeader'
+import { StatTile, TileIcons } from '@/components/ui/StatTile'
 
 /**
  * Master view. "Needs attention" is not a status — it cuts across the others,
@@ -40,6 +42,13 @@ export default async function ContractsPage({
     closed: all.filter((c) => c.status === 'CLOSED').length,
     all: all.length,
   }
+
+  // Machines on an active contract right now (one machine counts once).
+  const machinesOut = new Set(
+    all
+      .filter((c) => c.status === 'ACTIVE')
+      .flatMap((c) => c.equipmentAssignments.filter((a) => !hasAssignmentEnded(a)).map((a) => a.equipment.id)),
+  ).size
 
   const byFilter = all.filter((contract) => {
     if (active === 'active') return contract.status === 'ACTIVE'
@@ -81,36 +90,39 @@ export default async function ContractsPage({
         }
       />
 
-      <div className="flex flex-wrap gap-2">
-        {FILTERS.map((option) => {
-          const isActive = option.key === active
-          const count = counts[option.key]
-
-          return (
-            <Link
-              key={option.key}
-              href={`/contracts?filter=${option.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
-              className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-inset ${
-                isActive
-                  ? 'bg-slate-900 text-white ring-slate-900'
-                  : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              {option.label}
-              <span
-                className={`ml-1.5 ${isActive ? 'text-slate-300' : 'text-slate-400'}`}
-              >
-                {count}
-              </span>
-            </Link>
-          )
-        })}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <StatTile label="Active contracts" value={counts.active} icon={TileIcons.active} tone="brand" href="/contracts?filter=active" selected={active === 'active'} />
+        <StatTile label="Machines out" value={machinesOut} icon={TileIcons.truck} tone="green" href="/fleet" />
+        <StatTile label="Needs attention" value={counts.attention} icon={TileIcons.alert} tone="red" href="/contracts?filter=attention" selected={active === 'attention'} />
       </div>
 
-      <SearchInput placeholder="Search project, customer, LPO, machine or operator…" />
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {FILTERS.map((option) => {
+            const isActive = option.key === active
+            return (
+              <Link
+                key={option.key}
+                href={`/contracts?filter=${option.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
+                className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-inset transition ${
+                  isActive
+                    ? 'bg-brand-600 text-white ring-brand-600 shadow-[0_2px_6px_rgb(79_70_229/0.3)]'
+                    : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {option.label}
+                <span className={`ml-1.5 ${isActive ? 'text-white/75' : 'text-slate-400'}`}>{counts[option.key]}</span>
+              </Link>
+            )
+          })}
+        </div>
+        <div className="min-w-[260px] flex-1">
+          <SearchInput placeholder="Search project, customer, LPO, machine or operator…" />
+        </div>
+      </div>
 
       {contracts.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-12 text-center">
           <p className="text-sm text-slate-500">
             {all.length === 0
               ? 'No contracts yet. Create the first one to get started.'
@@ -118,11 +130,7 @@ export default async function ContractsPage({
           </p>
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
-          {contracts.map((contract) => (
-            <ContractCard key={contract.id} contract={contract} />
-          ))}
-        </div>
+        <ContractsTable contracts={contracts} />
       )}
     </div>
   )

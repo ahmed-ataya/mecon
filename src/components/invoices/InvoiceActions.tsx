@@ -46,7 +46,7 @@ export function InvoiceActions({
 
   if (state === 'DRAFT') {
     return (
-      <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+      <section className="space-y-5 card p-6">
         <div>
           <h2 className="font-semibold">Draft</h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -132,7 +132,7 @@ export function InvoiceActions({
   }
 
   return (
-    <section className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-6">
+    <section className="flex flex-wrap items-center gap-3 card p-6">
       {state === 'PAID' ? (
         <>
           <p className="text-sm text-slate-600">

@@ -63,7 +63,7 @@ export default async function LeaveRequestDetailPage({
         }
       />
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <h2 className="mb-4 font-semibold">Details</h2>
         <dl className="grid gap-4 text-sm sm:grid-cols-2">
           <Detail label="Requested" value={formatDate(request.requestedDate)} />

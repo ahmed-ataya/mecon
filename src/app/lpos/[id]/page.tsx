@@ -82,7 +82,7 @@ export default async function LpoDetailPage({
 
       <WarningList warnings={lpoValidityWarnings(lpo)} title="Needs attention" />
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <h2 className="mb-4 font-semibold">Details</h2>
         <dl className="grid gap-4 text-sm sm:grid-cols-3">
           <div>
@@ -128,7 +128,7 @@ export default async function LpoDetailPage({
         </dl>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <div className="mb-4">
           <h2 className="font-semibold">Contracts under this LPO</h2>
           <p className="mt-0.5 text-sm text-slate-500">

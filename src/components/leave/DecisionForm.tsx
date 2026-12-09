@@ -33,7 +33,7 @@ export function DecisionForm({
   )
 
   return (
-    <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-5">
+    <div className="space-y-3 card p-5">
       <h2 className="font-semibold">Decide this request</h2>
       <FormError message={approveState.errors?.form ?? rejectState.errors?.form} />
 

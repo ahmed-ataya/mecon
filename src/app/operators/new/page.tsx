@@ -27,7 +27,7 @@ export default async function NewOperatorPage() {
         </p>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="card p-6">
         <OperatorForm
           action={createOperator}
           equipmentTypeOptions={equipmentTypeOptions}

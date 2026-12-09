@@ -67,7 +67,7 @@ export default async function WpsExportPage({
       {byBank.map(({ bank, payslips, issues, readiness }) => (
         <section
           key={bank}
-          className="rounded-lg border border-slate-200 bg-white p-6"
+          className="card p-6"
         >
           <div className="flex items-center justify-between gap-4">
             <div>

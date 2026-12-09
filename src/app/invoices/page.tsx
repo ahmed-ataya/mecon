@@ -104,13 +104,13 @@ export default async function InvoicesPage({
               href={`/invoices?filter=${option.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`}
               className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-inset ${
                 isActive
-                  ? 'bg-slate-900 text-white ring-slate-900'
+                  ? 'bg-brand-600 text-white ring-brand-600 shadow-[0_2px_6px_rgb(79_70_229/0.3)]'
                   : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'
               }`}
             >
               {option.label}
               <span
-                className={`ml-1.5 ${isActive ? 'text-slate-300' : 'text-slate-400'}`}
+                className={`ml-1.5 ${isActive ? 'text-white/75' : 'text-slate-400'}`}
               >
                 {counts[option.key]}
               </span>
@@ -122,7 +122,7 @@ export default async function InvoicesPage({
       <SearchInput placeholder="Search invoice no., customer, LPO or project…" />
 
       {invoices.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-12 text-center">
           <p className="text-sm text-slate-500">
             {all.length === 0
               ? 'No invoices yet. Generate the first from a contract.'
@@ -130,9 +130,9 @@ export default async function InvoicesPage({
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="table-wrap">
           <table className="w-full text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">No.</th>
                 <th className="px-4 py-3 font-medium">Customer</th>
@@ -142,7 +142,7 @@ export default async function InvoicesPage({
                 <th className="px-4 py-3 font-medium">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {invoices.map((invoice) => (
                 <tr key={invoice.id} className="hover:bg-slate-50">
                   <td className="px-4 py-3">

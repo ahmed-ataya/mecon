@@ -251,7 +251,7 @@ export function FleetMap({
           type="button"
           onClick={() => setStatusFilter(statusFilter === s ? '' : s)}
           className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${
-            statusFilter === s ? 'bg-slate-900 text-white ring-slate-900' : 'bg-white text-slate-700 ring-slate-200 hover:bg-slate-50'
+            statusFilter === s ? 'bg-brand-600 text-white ring-brand-600 shadow-[0_2px_6px_rgb(79_70_229/0.3)]' : 'bg-white text-slate-700 ring-slate-200 hover:bg-slate-50'
           }`}
         >
           <span
@@ -390,7 +390,7 @@ export function FleetMap({
         </div>
 
         {!fullscreen && (
-          <aside className="w-full shrink-0 overflow-y-auto rounded-lg border border-slate-200 bg-white p-4 lg:h-[65vh] lg:w-80">
+          <aside className="w-full shrink-0 overflow-y-auto card p-4 lg:h-[65vh] lg:w-80">
             {panel}
           </aside>
         )}

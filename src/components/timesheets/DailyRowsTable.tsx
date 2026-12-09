@@ -107,9 +107,9 @@ export function DailyRowsTable({
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="table-wrap">
         <table className="w-full min-w-[900px] text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-2 py-2 font-medium">Date</th>
               {showOvertimeSplit && (
@@ -128,7 +128,7 @@ export function DailyRowsTable({
               <th className="px-2 py-2 font-medium">Remarks</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody>
             {rows.map((row) => {
               const { dayName, dayNumber, isFriday } = dayLabel(row.date)
               const split = splitOvertimeHours(row.workingHours)

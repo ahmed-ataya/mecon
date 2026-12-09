@@ -75,7 +75,7 @@ export function PayslipEditForm({
       <FormError message={errors.form} />
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <section className="space-y-4 rounded-lg border border-slate-200 bg-white p-5">
+        <section className="space-y-4 card p-5">
           <h2 className="font-semibold">Hours</h2>
 
           <p className="text-xs text-slate-500">
@@ -182,7 +182,7 @@ export function PayslipEditForm({
           </Field>
         </section>
 
-        <section className="space-y-2 rounded-lg border border-slate-200 bg-white p-5">
+        <section className="space-y-2 card p-5">
           <h2 className="mb-2 font-semibold">Breakdown</h2>
 
           <Row label="Basic salary" value={formatQar(payslip.basicSalary)} />

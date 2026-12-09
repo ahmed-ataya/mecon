@@ -90,7 +90,7 @@ export function ContractCard({ contract }: { contract: ContractCardData }) {
   const severity = worstSeverity(contract.warnings)
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white">
+    <div className="card">
       <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-5">
         <div className="min-w-0">
           <Link

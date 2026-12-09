@@ -81,7 +81,7 @@ export function AuditFilterBar({
             aria-pressed={filters.action === 'ALL'}
             onClick={() => setParam('action', 'ALL')}
             className={`border-r border-slate-200 px-2.5 py-1.5 text-xs ${
-              filters.action === 'ALL' ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
+              filters.action === 'ALL' ? 'bg-brand-600 text-white' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
             All
@@ -94,7 +94,7 @@ export function AuditFilterBar({
               onClick={() => setParam('action', action)}
               className={`px-2.5 py-1.5 text-xs ${i < AUDIT_ACTIONS.length - 1 ? 'border-r border-slate-200' : ''} ${
                 filters.action === action
-                  ? 'bg-slate-900 text-white'
+                  ? 'bg-brand-600 text-white'
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >

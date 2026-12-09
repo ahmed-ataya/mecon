@@ -47,7 +47,7 @@ export default async function LposPage({
       <SearchInput placeholder="Search by LPO number or customer…" />
 
       {lpos.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-12 text-center">
           <p className="text-sm text-slate-500">
             {query
               ? `No LPOs match “${query}”.`
@@ -55,9 +55,9 @@ export default async function LposPage({
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="table-wrap">
           <table className="w-full text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">LPO</th>
                 <th className="px-4 py-3 font-medium">Customer</th>
@@ -66,7 +66,7 @@ export default async function LposPage({
                 <th className="px-4 py-3 font-medium">Contracts</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {lpos.map((lpo) => {
                 const openness = getLpoOpenness(lpo)
 

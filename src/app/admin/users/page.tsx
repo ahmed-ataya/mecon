@@ -22,9 +22,9 @@ export default async function UsersPage() {
         }
       />
 
-      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <div className="table-wrap">
         <table className="w-full text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-4 py-3 font-medium">Name</th>
               <th className="px-4 py-3 font-medium">Email</th>
@@ -32,7 +32,7 @@ export default async function UsersPage() {
               <th className="px-4 py-3 font-medium" />
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody>
             {users.map((user) => (
               <tr key={user.id}>
                 <td className="px-4 py-3 text-slate-900">

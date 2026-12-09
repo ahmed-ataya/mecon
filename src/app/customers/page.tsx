@@ -49,7 +49,7 @@ export default async function CustomersPage({
       <SearchInput placeholder="Search by name, contact, phone or email…" />
 
       {customers.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/70 px-6 py-12 text-center">
           <p className="text-sm text-slate-500">
             {query
               ? `No customers match “${query}”.`
@@ -57,9 +57,9 @@ export default async function CustomersPage({
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="table-wrap">
           <table className="w-full text-sm [&_td]:align-top">
-            <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+            <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Customer</th>
                 <th className="px-4 py-3 font-medium">Contact</th>
@@ -68,7 +68,7 @@ export default async function CustomersPage({
                 <th className="px-4 py-3 font-medium">Profile</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody>
               {customers.map((customer) => {
                 const status = rollUpStatus(customer.documents)
                 const { expired, expiringSoon, total } = summarizeStatuses(

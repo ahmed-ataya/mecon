@@ -56,7 +56,7 @@ export function CompletenessCard({
   const state = tone(completeness.percent)
 
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-6">
+    <section className="card p-6">
       <div className="flex items-center justify-between gap-4">
         <h2 className="font-semibold">Profile completeness</h2>
         <span className={`text-sm font-semibold ${TEXT_CLASSES[state]}`}>

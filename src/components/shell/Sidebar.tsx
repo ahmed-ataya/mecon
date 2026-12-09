@@ -110,7 +110,7 @@ export function Sidebar({
   return (
     <>
       {/* Mobile topbar — hidden at md and above, where the rail is always visible. */}
-      <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-2.5 md:hidden">
+      <div className="sticky top-0 z-10 flex items-center gap-3 bg-white px-4 py-2.5 shadow-[0_1px_0_#e4e7ec] md:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -132,7 +132,7 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex h-screen w-[224px] shrink-0 flex-col border-r border-slate-200 bg-[#f6f6f4] pt-4 pb-3 transition-transform duration-150 ease-out md:sticky md:top-0 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex h-screen w-[224px] shrink-0 flex-col bg-white pt-4 pb-3 shadow-[1px_0_0_#e4e7ec,4px_0_16px_rgb(15_23_42/0.03)] transition-transform duration-150 ease-out md:sticky md:top-0 md:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -140,10 +140,12 @@ export function Sidebar({
           href="/"
           className="mb-5 flex items-center gap-2.5 px-[18px] text-[15px] font-semibold tracking-tight text-slate-900"
         >
-          <span className="grid h-6 w-6 place-items-center rounded-[5px] bg-slate-900 text-xs font-bold text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 text-xs font-bold text-white shadow-[0_2px_6px_rgb(79_70_229/0.35)]">
             M
           </span>
-          Mecon
+          <span>
+            ME<span className="text-brand-600">.</span>CON
+          </span>
         </Link>
 
         <nav className="flex-1 overflow-y-auto px-2.5">
@@ -161,10 +163,10 @@ export function Sidebar({
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`mb-px flex items-center gap-2.5 rounded-md px-2 py-1.5 text-[13.5px] ${
+                    className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] ${
                       active
-                        ? 'bg-[#e8e8e4] font-semibold text-slate-900'
-                        : 'text-slate-600 hover:bg-[#f2f2ef] hover:text-slate-900'
+                        ? 'bg-brand-50 font-semibold text-brand-800 shadow-[inset_4px_0_0_var(--color-brand-600),0_1px_2px_rgb(79_70_229/0.12)]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
                     <Icon className={`h-[15px] w-[15px] shrink-0 stroke-current fill-none stroke-[1.6] ${active ? 'opacity-100' : 'opacity-70'}`} />
@@ -172,7 +174,7 @@ export function Sidebar({
                     {!!count && (
                       <span
                         className={`ml-auto rounded-full px-1.5 py-px font-mono text-[10.5px] ${
-                          active ? 'bg-[#dcdcd7] text-slate-600' : 'bg-[#e8e8e4] text-slate-500'
+                          active ? 'bg-brand-100 text-brand-800' : 'bg-slate-100 text-slate-500'
                         }`}
                       >
                         {count}
@@ -187,7 +189,7 @@ export function Sidebar({
 
         <div className="mx-2.5 mt-2 border-t border-slate-200 pt-2.5">
           <div className="flex items-center gap-2.5 rounded-md p-1.5">
-            <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-[#dcdcd7] text-[10.5px] font-semibold text-slate-600">
+            <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-brand-100 text-[10.5px] font-semibold text-brand-800">
               {initials}
             </span>
             <span className="min-w-0">

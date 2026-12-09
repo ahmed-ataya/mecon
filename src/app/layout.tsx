@@ -49,12 +49,12 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-white text-slate-900">
+      <body className="min-h-full bg-[#f1f3f7] text-slate-900">
         {user && counts ? (
           <div className="md:flex">
             <Sidebar user={user} counts={counts} />
             <main className="min-w-0 flex-1">
-              <div className="mx-auto max-w-[1120px] px-6 py-2 md:px-10">{children}</div>
+              <div className="mx-auto max-w-[1120px] px-6 py-6 md:px-10">{children}</div>
             </main>
           </div>
         ) : (

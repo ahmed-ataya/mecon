@@ -51,7 +51,7 @@ export function MobilizationFields({
   const showAmount = effective === 'CHARGED'
 
   return (
-    <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
+    <section className="space-y-5 card p-6">
       <div>
         <h2 className="font-semibold">Mobilization</h2>
         <p className="mt-1 text-sm text-slate-500">

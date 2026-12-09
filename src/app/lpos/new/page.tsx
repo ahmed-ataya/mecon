@@ -22,7 +22,7 @@ export default async function NewLpoPage() {
         </p>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="card p-6">
         <LpoForm
           action={createLpo}
           customers={customers}

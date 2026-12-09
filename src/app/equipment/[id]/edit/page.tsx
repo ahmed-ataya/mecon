@@ -35,7 +35,7 @@ export default async function EditEquipmentPage({
         </h1>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="card p-6">
         <EquipmentForm
           action={action}
           equipment={equipment}

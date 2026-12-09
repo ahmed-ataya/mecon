@@ -23,7 +23,7 @@ const LEAVE_TYPE_DOT: Record<LeaveType, string> = {
 function pillClass(active: boolean) {
   return `rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${
     active
-      ? 'bg-slate-900 text-white ring-slate-900'
+      ? 'bg-brand-600 text-white ring-brand-600 shadow-[0_2px_6px_rgb(79_70_229/0.3)]'
       : 'bg-white text-slate-600 ring-slate-200 hover:bg-slate-50'
   }`
 }

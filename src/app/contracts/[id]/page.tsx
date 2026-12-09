@@ -108,7 +108,7 @@ export default async function ContractDetailPage({
 
       <WarningList warnings={contract.warnings} title="Needs attention" />
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <h2 className="mb-4 font-semibold">Contract</h2>
         <dl className="grid gap-4 text-sm sm:grid-cols-3">
           <Detail
@@ -145,7 +145,7 @@ export default async function ContractDetailPage({
         </dl>
       </section>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-6">
+      <section className="card p-6">
         <h2 className="mb-4 font-semibold">LPO</h2>
         {contract.lpo ? (
           <div className="flex flex-wrap items-center gap-3 text-sm">

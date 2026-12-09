@@ -15,7 +15,7 @@ export function StatusBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${DOCUMENT_STATUS_CLASSES[status]}`}
+      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${DOCUMENT_STATUS_CLASSES[status]}`}
     >
       {label ?? DOCUMENT_STATUS_LABELS[status]}
     </span>

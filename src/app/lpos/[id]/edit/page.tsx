@@ -31,7 +31,7 @@ export default async function EditLpoPage({
         <h1 className="mt-2 text-2xl font-semibold tracking-tight">Edit LPO</h1>
       </div>
 
-      <div className="rounded-lg border border-slate-200 bg-white p-6">
+      <div className="card p-6">
         <LpoForm
           action={updateLpo.bind(null, id)}
           customers={customers}
