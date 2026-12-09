@@ -1,5 +1,6 @@
 'use client'
 
+import { SitePinPicker } from '@/components/fleet/SitePinPicker'
 import Link from 'next/link'
 import { useActionState, useState } from 'react'
 import type { Contract } from '@prisma/client'
@@ -114,6 +115,18 @@ export function ContractDetailsForm({
           {errors.siteName && (
             <p className="mt-1 text-xs text-red-600">{errors.siteName}</p>
           )}
+        </Field>
+
+        <Field
+          label="Site on the map"
+          htmlFor="siteLatitude"
+          hint="Where the machine works. Places it on the fleet map."
+        >
+          <SitePinPicker
+            defaultLatitude={values.siteLatitude ?? contract.siteLatitude?.toString() ?? ''}
+            defaultLongitude={values.siteLongitude ?? contract.siteLongitude?.toString() ?? ''}
+            error={errors.siteLatitude}
+          />
         </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">

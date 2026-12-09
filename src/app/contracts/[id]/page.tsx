@@ -172,6 +172,8 @@ export default async function ContractDetailPage({
         )}
       </section>
 
+      {/* Anchor for the fleet map's "Replace" button (spec v2 Phase G). */}
+      <div id="equipment" className="scroll-mt-6" />
       <EquipmentTimeline
         assignments={contract.equipmentAssignments}
         equipmentOptions={equipmentOptions}

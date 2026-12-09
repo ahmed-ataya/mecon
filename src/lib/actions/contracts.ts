@@ -12,6 +12,7 @@ import {
 } from '../validation'
 import { requireWrite } from '../auth/guard'
 import { createdField, diffField, fmt, type FieldChange, logAudit } from '../audit'
+import { FLEET_STATUS_LABELS, FLEET_WORKSHOP_STATUSES, type FleetManualStatus } from '../fleet-config'
 
 /** `values` echoes the submitted form back on failure — see actions/customers.ts */
 export type ActionState = {
@@ -79,6 +80,9 @@ export async function createContract(
       values,
     }
   }
+
+  const blocked = await workshopBlock(equipment.data.equipmentId)
+  if (blocked) return { errors: { equipmentId: blocked }, values }
 
   const created = await db.contract.create({
     data: {
@@ -152,6 +156,7 @@ export async function updateContract(
     changedFields: [
       diffField('Project', before?.projectName, contract.projectName),
       diffField('Site', before?.siteName, contract.siteName),
+      diffField('Site pin', pinText(before), pinText(contract)),
       diffField('Mobilisation date', before?.mobilizationDate, contract.mobilizationDate, fmt.date),
       diffField('Closing date', before?.closingDate, contract.closingDate, fmt.date),
     ].filter((c): c is FieldChange => c !== null),
@@ -208,6 +213,9 @@ export async function replaceEquipment(
       values,
     }
   }
+
+  const blocked = await workshopBlock(parsed.data.equipmentId)
+  if (blocked) return { errors: { equipmentId: blocked }, values }
 
   const [outgoingEquipment, incomingEquipment] = await Promise.all([
     db.equipment.findUnique({ where: { id: outgoing.equipmentId }, select: { name: true } }),
@@ -395,4 +403,28 @@ export async function findEquipmentClashes(
     projectName: clash.contract.projectName,
     contractId: clash.contract.id,
   }))
+}
+
+/**
+ * Spec v2 Phase G: a machine under repair, awaiting parts or in scheduled
+ * service is unavailable and must not be assigned. The pick lists already
+ * leave these out (loadEquipmentOptions); this is the check that holds even
+ * if a stale form submits one.
+ */
+async function workshopBlock(equipmentId: string): Promise<string | null> {
+  const machine = await db.equipment.findUnique({
+    where: { id: equipmentId },
+    select: { name: true, fleetStatus: true },
+  })
+  if (machine && (FLEET_WORKSHOP_STATUSES as readonly string[]).includes(machine.fleetStatus ?? '')) {
+    return `${machine.name} is ${FLEET_STATUS_LABELS[machine.fleetStatus as FleetManualStatus].toLowerCase()} and cannot be assigned. Change its status on the fleet map first.`
+  }
+  return null
+}
+
+function pinText(
+  contract: { siteLatitude: number | null; siteLongitude: number | null } | null | undefined,
+): string | null {
+  if (!contract || contract.siteLatitude === null || contract.siteLongitude === null) return null
+  return `${contract.siteLatitude.toFixed(5)}, ${contract.siteLongitude.toFixed(5)}`
 }

@@ -6,6 +6,7 @@ import { db } from '../db'
 import { equipmentSchema, fieldErrors } from '../validation'
 import { requireDelete, requireWrite } from '../auth/guard'
 import { createdField, deletedField, diffField, logAudit } from '../audit'
+import { FLEET_STATUS_LABELS, isFleetManualStatus, type FleetManualStatus } from '../fleet-config'
 
 /** `values` echoes the submitted form back on failure — see actions/customers.ts */
 export type ActionState = {
@@ -136,4 +137,56 @@ export async function deleteEquipment(id: string) {
 
   revalidatePath('/equipment')
   redirect('/equipment')
+}
+
+// --- Fleet status (spec v2 Phase G) ----------------------------------------
+
+export type FleetStatusResult = { ok: true } | { error: string }
+
+/**
+ * Set a machine's status by hand, or clear it (null) to go back to automatic
+ * — Working when assigned, Available in yard when not. Who and when are
+ * stored on the machine for the map, and the change is audited.
+ */
+export async function setEquipmentFleetStatus(
+  id: string,
+  status: FleetManualStatus | null,
+): Promise<FleetStatusResult> {
+  const user = await requireWrite()
+
+  if (status !== null && !isFleetManualStatus(status)) {
+    return { error: 'Unknown status.' }
+  }
+
+  const existing = await db.equipment.findUnique({
+    where: { id },
+    select: { name: true, fleetStatus: true },
+  })
+  if (!existing) return { error: 'Machine not found.' }
+
+  await db.equipment.update({
+    where: { id },
+    data: {
+      fleetStatus: status,
+      fleetStatusChangedAt: new Date(),
+      fleetStatusChangedBy: user.name,
+    },
+  })
+
+  const label = (value: string | null) =>
+    isFleetManualStatus(value) ? FLEET_STATUS_LABELS[value] : 'Automatic'
+  await logAudit({
+    user,
+    action: 'UPDATE',
+    entityType: 'Equipment',
+    entityId: id,
+    entityLabel: existing.name,
+    changedFields: [
+      diffField('Fleet status', label(existing.fleetStatus), label(status)),
+    ].filter((c) => c !== null),
+  })
+
+  revalidatePath('/fleet')
+  revalidatePath(`/equipment/${id}`)
+  return { ok: true }
 }

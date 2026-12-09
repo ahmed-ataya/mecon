@@ -11,6 +11,7 @@ import {
   IconCustomer,
   IconEmployee,
   IconEquipment,
+  IconMap,
   IconInvoice,
   IconLeave,
   IconLpo,
@@ -39,6 +40,7 @@ export type SidebarCounts = {
 }
 
 const OPERATIONS: NavItem[] = [
+  { href: '/fleet', label: 'Fleet map', icon: IconMap },
   { href: '/contracts', label: 'Contracts', icon: IconContract, countKey: 'activeContracts' },
   { href: '/lpos', label: 'LPOs', icon: IconLpo },
   { href: '/timesheets', label: 'Timesheets', icon: IconTimesheet, countKey: 'pendingTimesheets' },

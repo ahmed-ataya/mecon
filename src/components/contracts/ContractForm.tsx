@@ -1,5 +1,6 @@
 'use client'
 
+import { SitePinPicker } from '@/components/fleet/SitePinPicker'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useActionState, useEffect, useState } from 'react'
@@ -285,6 +286,18 @@ export function ContractForm({
             />
           </Field>
         </div>
+
+        <Field
+          label="Site on the map"
+          htmlFor="siteLatitude"
+          hint="Where the machine works. Places it on the fleet map."
+        >
+          <SitePinPicker
+            defaultLatitude={values.siteLatitude ?? ''}
+            defaultLongitude={values.siteLongitude ?? ''}
+            error={errors.siteLatitude}
+          />
+        </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Field

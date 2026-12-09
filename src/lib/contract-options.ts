@@ -9,6 +9,7 @@ import {
   siteApprovalWarning,
   type Warning,
 } from './warnings'
+import { FLEET_WORKSHOP_STATUSES } from './fleet-config'
 
 /**
  * Options for the contract form's searchable dropdowns.
@@ -78,7 +79,12 @@ export async function loadEquipmentOptions(): Promise<EquipmentOption[]> {
     orderBy: { name: 'asc' },
   })
 
-  return equipment.map((machine) => {
+  // Spec v2 Phase G: in the workshop means unavailable — not offered at all.
+  const available = equipment.filter(
+    (machine) => !(FLEET_WORKSHOP_STATUSES as readonly string[]).includes(machine.fleetStatus ?? ''),
+  )
+
+  return available.map((machine) => {
     const siteWarnings: Record<string, Warning | null> = {}
 
     for (const site of SITES) {

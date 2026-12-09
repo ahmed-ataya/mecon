@@ -186,6 +186,15 @@ model Equipment {
 
   notes String?
 
+  /// Spec v2 Phase G (2026-12-09). A status set by hand — standby, mobilizing,
+  /// breakdown, under repair, awaiting parts, scheduled service (see
+  /// FLEET_MANUAL_STATUSES). Null means automatic: Working when it has an
+  /// active assignment, Available in yard when it has none. Who changed it
+  /// and when is kept here for the map and in the audit log.
+  fleetStatus          String?
+  fleetStatusChangedAt DateTime?
+  fleetStatusChangedBy String?
+
   documents   Document[]
   assignments EquipmentAssignment[]
 
@@ -479,6 +488,12 @@ model Contract {
   /// accept their own approved companies. The name alone cannot be trusted to
   /// determine this, so it is recorded explicitly.
   siteRegime String
+
+  /// Spec v2 Phase G (2026-12-09). Where the site is, set by dropping a pin
+  /// in the contract form. Both or neither. Machines on a contract with no
+  /// pin are listed on the fleet map as "no location yet", not guessed.
+  siteLatitude  Float?
+  siteLongitude Float?
 
   /// Fixed. Belongs to the project — never edited on equipment/operator swap.
   mobilizationDate DateTime

@@ -335,6 +335,16 @@ export type DocumentInput = z.infer<typeof documentSchema>
 
 // --- Contract -------------------------------------------------------------
 
+/** A map coordinate typed or set by the pin picker; blank means none. */
+const coordinate = (min: number, max: number) =>
+  z
+    .string()
+    .trim()
+    .transform((value) => (value === '' ? null : Number(value)))
+    .refine((value) => value === null || (Number.isFinite(value) && value >= min && value <= max), {
+      message: 'Not a valid map position',
+    })
+
 const requiredDate = (label: string) =>
   z
     .string()
@@ -358,6 +368,9 @@ export const contractSchema = z
     siteName: z.string().trim().min(1, 'Location is required'),
     // The certification regime, recorded separately from the name.
     siteRegime: z.enum(SITES, { message: 'Select which approval applies' }),
+    // Spec v2 Phase G — the site's pin for the fleet map. Optional; both or neither.
+    siteLatitude: coordinate(-90, 90).optional().default(null),
+    siteLongitude: coordinate(-180, 180).optional().default(null),
     mobilizationDate: requiredDate('Mobilization date'),
     closingDate: optionalDate,
     /** Null means "not on an LPO yet" — contracts can precede the paperwork. */
@@ -384,6 +397,10 @@ export const contractSchema = z
       path: ['closingDate'],
     },
   )
+  .refine((data) => (data.siteLatitude === null) === (data.siteLongitude === null), {
+    message: 'Drop the pin again — the position was incomplete',
+    path: ['siteLatitude'],
+  })
 
 export type ContractInput = z.infer<typeof contractSchema>
 

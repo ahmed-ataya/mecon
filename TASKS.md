@@ -168,14 +168,32 @@ Existing logic was reported before any work, as the spec requires.
 
 ## Phase G — Fleet map
 
-- [ ] **Outstanding**, no part built:
-  - latitude / longitude on contract sites;
-  - yard and workshop locations;
-  - manual equipment status (with who changed it and when), and blocking workshop states from assignment;
-  - Leaflet / OpenStreetMap map with type pictograms, status colours and clustering;
-  - compliance badge;
-  - sidebar, filters, search and summary strip;
-  - Viewer read-only.
+Built 9 Dec 2026, verified on the test database. Migration `fleet_map_location_status`.
+
+- [x] **Site location.** Contract latitude / longitude, set in the new and edit contract forms in three ways:
+  - search a place name (OpenStreetMap's free search, limited to Qatar);
+  - paste a Google Maps link or coordinates;
+  - click or drag the pin.
+  Short `maps.app.goo.gl` links can't be read; the form explains how to copy the coordinates instead. Pin changes are in the history log.
+- [x] **Yard and workshop** are configurable in `src/lib/fleet-config.ts`. **Temporary location:** near Mekaines, off Salwa Road past Aqua Park, per the owner, until the real coordinates are given. Yard and workshop share that spot for now.
+- [x] **Single location source** (`fleetLocation` in `src/lib/fleet.ts`), so GPS / telematics can replace it later.
+- [x] **Leaflet with OpenStreetMap tiles.** No API key, no cost.
+- [x] **Pins.**
+  - Type pictogram: wheel loader, telehandler, excavator, skid steer, forklift, crane, backhoe, roller, truck, generic.
+  - Colour shows status.
+  - Machines at the same place are grouped with a count. The yard pin shows how many are free.
+- [x] **Statuses.**
+  - Working and Available are worked out automatically.
+  - Standby, Mobilizing, Breakdown, Under repair, Awaiting parts (with a PARTS tag) and Scheduled service are set by hand from the map, with who and when stored and audited. "Automatic" clears a manual status.
+- [x] **Workshop statuses block assignment.** Under repair, awaiting parts and scheduled service machines are left out of the machine lists for new contracts and replacements, and refused on save.
+- [x] **Compliance badge.** Red or amber dot, from the same warning logic as the contract pages: documents, site certificates, operator eligibility, permit rule.
+- [x] **Side panel.**
+  - Shows: machine, type, plate and serial, status (with who set it); operator name and photo; customer, project and site; mobilized date, days on site and days to contract end; warnings.
+  - Buttons: change status, Open contract, Replace (jumps to the machine section of the contract), Open machine.
+- [x] **Controls.** Filter by type, status and customer; search by name, plate or serial; a summary strip with the count per status (click to filter); a "no map pin yet" list for machines on contracts without a site pin.
+- [x] **Viewer read-only.** Change status and Replace are hidden for Viewers, and the server refuses them. A full role review is still due at the end (Phase F).
+- [ ] **Partial:** operator per machine. Contracts link operators to the contract, not to a specific machine. The panel names the operator when the contract runs one machine; with several machines, it lists all operators on the contract.
+- [ ] **Pins for live contracts.** Business task: open each active contract and drop its site pin. Until then those machines appear under "no map pin yet".
 
 ## Phase H — AI assistant
 
